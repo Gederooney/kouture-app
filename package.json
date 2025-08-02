@@ -1,0 +1,23 @@
+{
+  "name": "kouture",
+  "version": "1.0.0",
+  "description": "E-commerce app for African custom-made clothing",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:mobile\" \"npm run dev:backend\"",
+    "dev:mobile": "npm run dev --workspace=@kouture/mobile",
+    "dev:backend": "npm run dev --workspace=@kouture/backend",
+    "build": "npm run build --workspaces",
+    "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
